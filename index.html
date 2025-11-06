@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
+    <title>Para mi Amor Sin Fronteras ❤️</title>
+    <style>
+/* --- ESTILOS CSS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Colores más adecuados para un romance elegante (Lila/Púrpura) */
+    --primario: #fff;
+    --fondo: #f5f0ff; 
+    --fondo-sobre: #e9e2f7; 
+    --solapa-sobre: #c7bce2; 
+    --cuerpo-sobre: #b2a4d3; 
+    --sombra: rgba(0, 0, 0, 0.2);
+    --texto: #4a148c; 
+    --corazon: #e91e63; 
+}
+
+body {
+    background: var(--fondo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 100vh;
+}
+
+h1 {
+    font-family: "Marck Script", serif; 
+    text-align: center;
+    font-size: 60px;
+    margin-bottom: 50px;
+    color: var(--texto); 
+}
+
+.contenedor {
+    width: 400px;
+}
+
+.envoltura-sobre {
+    position: relative;
+    background-color: var(--fondo-sobre);
+    box-shadow: 0 0 40px var(--sombra);
+    border-radius: 15px;
+}
+
+.sobre {
+    position: relative;
+    width: 400px;
+    height: 350px; /* AUMENTADO para más espacio en la carta */
+}
+
+.sobre::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    border-top: 210px solid var(--solapa-sobre); /* AUMENTADO para proporción */
+    border-right: 200px solid transparent;
+    border-left: 200px solid transparent;
+    transform-origin: top;
+    transition: all 0.5s ease-in-out 0.7s;
+    border-radius: 10px;
+}
+
+.solapa-derecha {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    background-color: var(--cuerpo-sobre);
+    border-bottom-right-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.solapa-izquierda {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+    background-color: var(--cuerpo-sobre);
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.carta {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--primario);
+    text-align: center;
+    box-shadow: 0 0 5px var(--sombra);
+    padding: 20px;
+    border-radius: 10px;
+    transition: transform .5s ease-in-out;
+}
+
+.contenido {
+    font-family: "Gill Sans", Calibri, sans-serif;
+    color: var(--texto);
+    text-align: left;
+    font-size: 14px; 
+    border: 3px dotted var(--texto);
+    padding: 10px;
+    height: 100%;
+    line-height: 1.4; 
+    cursor: pointer;
+    overflow-Y: scroll;
+}
+
+.corazon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    background-color: var(--corazon);
+    transform: translate(-50%,0) rotate(45deg);
+    transition: transform 0.5s ease-in-out 1s;
+    z-index: 999;
+    cursor: pointer;
+}
+
+.corazon::before,
+.corazon::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: var(--corazon);
+    border-radius: 100%;
+}
+
+.corazon:before {
+    top: -15px;
+}
+
+.corazon:after {
+    right: 15px;
+}
+
+/* Clases de Interactividad */
+
+.abierto .sobre::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.abierto .corazon {
+    transform: rotate(90deg);
+    transition-delay: 0.4s;
+}
+
+.carta.mostrar-carta {
+    transform: translateY(-340px); /* AJUSTADO según la nueva altura (350px) */
+    transition: transform .5s ease-in-out;
+}
+
+.carta.cerrando-carta {
+    transform: translateY(-340px); /* AJUSTADO según la nueva altura (350px) */
+    transition: transform .5s ease-in-out;
+}
+
+.carta.abierta {
+    z-index: 10000;
+}
+
+.envoltura-sobre.desactivar-sobre .sobre::before {
+    pointer-events: none;
+}
+
+@media screen and (max-width:400px) {
+    .contenedor {
+        width: 300px;
+    }
+
+    .sobre {
+        width: 300px;
+        height: 300px; 
+    }
+
+    .sobre::before {
+        border-top:180px solid var(--solapa-sobre) ; 
+        border-right: 150px solid transparent;
+        border-left: 150px solid transparent;
+    }
+}
+</style>
+</head>
+<body>
+    <h1>¡Felices 9 Meses, Mi Amor Valiente!</h1>
+    <div class="contenedor">
+        <div class="envoltura-sobre">
+            <div class="sobre">
+                <div class="carta">
+                    <div class="contenido">
+                        <p><strong>[5 de noviembre de 2025]</strong></p>
+                        <p><strong>Mi amorcito Mi juli,</strong></p>
+                        <p>
+                            Hoy celebramos 9 meses de una historia que no se parece a ninguna otra. Recuerdo el **5 de febrero** como el día que mi vida dejó de ser una línea recta y se convirtió en la aventura más **hermosa** y **completa**. Desde ese momento, tú te convertiste en mi lugar favorito.
+                        </p>
+                        <p>
+                            **El Desafío que nos Fortaleció:**
+                            Marzo y esa inminente partida a Argentina se sintieron como un muro, una prueba de fuego que muchos no hubieran superado. Pero tú y yo demostramos que nuestro amor es valiente y tiene raíces profundas. La distancia no pudo separarnos; solo sirvió como un espejo para ver lo mucho que nos necesitábamos el uno al otro. Cada kilómetro se convirtió en una razón más para luchar por el "nosotros".
+                        </p>
+                        <p>
+                            **Los Detalles que Atesoro:**
+                            Amo cada detalle que hemos compartido, aunque fueron pocos pero... El recuerdo de tu cumpleaños, cuando por fin pudiste volver a Perú, y yo pude darte ese regalo de todo corazón, está grabado en mi memoria. Fue una celebración de tu vida, pero también una celebración de nuestro regreso. Cada ramo de flores que te he dado después es solo una pequeña forma de decirte que, para mí, tú floreces en mi vida todos los días.
+                        </p>
+                         <p>
+                            **Mi Mejor Plan para el Futuro:**
+                            Y ahora, mi vida, mira dónde estamos. Ya no hablamos de despedidas, sino de billetes de avión y rutas de viaje. Soñar con ese viaje a Cusco (o donde terminemos yendo) en enero o febrero es mi mayor motivación. Eres la compañera perfecta para las vistas más bonitas y para los momentos más sencillos. Eres mi hogar, sin importar la latitud.
+                        </p>
+                        <p>
+                            Gracias por estos nueve meses de amor real, a prueba de todo, y lleno de promesas cumplidas. Gracias por enseñarme a amar sin miedo y con tanta fuerza. Te elijo hoy y te elijo mañana, siempre.
+                        </p>
+                         <br>
+                        <p><strong>Feliz Aniversario, mi vida.</strong></p>
+                        <br>
+                        <p>Te amo con todo mi corazón,</p>
+                        <p>Tu Victor, Tu niño que te ama con todo el corazón ❤️</p>
+                        <br>
+                        <span style="font-size: 0.9em; color: var(--corazon);">P.D: Si esta carta fuera un programa, su salida sería:</span> <br> <code>"Te amo mucho mi amor, eres el mejor bug que pudo haber en mi vida. ❤️"</code>
+                    </div>
+                </div>
+            </div>
+            <div class="corazon"></div>
+            <div class="solapa-derecha"></div>
+            <div class="solapa-izquierda"></div>
+        </div>
+    </div>
+    
+    <script>
+const envoltura = document.querySelector(".envoltura-sobre");
+const carta = document.querySelector(".carta");
+
+document.addEventListener("click", (e) => {
+    // 1. Abre y Cierra la solapa del sobre
+    if (e.target.matches(".sobre") || 
+        e.target.matches(".solapa-derecha") ||
+        e.target.matches(".solapa-izquierda") ||
+        e.target.matches(".corazon")) {
+        envoltura.classList.toggle("abierto");
+      
+    // 2. Saca y Mete la carta
+    } else if (e.target.matches(".sobre *")) {
+        if (!carta.classList.contains("abierta")) {
+            // Sacar carta
+            carta.classList.add("mostrar-carta");
+
+            setTimeout(() => {
+                carta.classList.remove("mostrar-carta");
+                carta.classList.add("abierta");
+            }, 500);
+            envoltura.classList.add("desactivar-sobre")
+        } else {
+            // Meter carta
+            carta.classList.add("cerrando-carta");
+            envoltura.classList.remove("desactivar-sobre");
+
+            setTimeout(() => {
+                carta.classList.remove("cerrando-carta")
+                carta.classList.remove("abierta")
+            }, 500);
+        }
+
+    } 
+})
+</script>
+</body>
+</html>
